@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voicestudio-mcp"
+version = "0.1.1"
+description = "MCP server for Voice Studio - text-to-speech, voice cloning, voice design, and transcription as agent tools."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Voice Studio" }]
+keywords = ["mcp", "voice-studio", "tts", "voice-cloning", "speech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "mcp>=1.0",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://aiaudiogen.com"
+"Voice Studio (product)" = "https://aiaudiogen.com"
+Repository = "https://github.com/voicestudiohq/voicestudio"
+Issues = "https://github.com/voicestudiohq/voicestudio/issues"
+
+[project.scripts]
+voicestudio-mcp = "voicestudio_mcp:main"
+
+# ---------------------------------------------------------------------------
+# Packaging note:
+#
+# `core/` lives ONE LEVEL UP from this pyproject (at integrations/core/),
+# shared with the sibling CLI package. We pull it into the wheel via Hatch's
+# `force-include` so that, once installed, both `import voicestudio_mcp` and
+# `import core` resolve. For editable installs (pip install -e .) we fall
+# back to a sys.path shim inside voicestudio_mcp/__init__.py so the parent
+# `integrations/` directory is added to sys.path at import time. That shim
+# is a no-op once the wheel-installed top-level `core` is on sys.path.
+# ---------------------------------------------------------------------------
+[tool.hatch.build.targets.wheel]
+packages = ["voicestudio_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"../core" = "core"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/voicestudio_mcp",
+    "/README.md",
+    "/pyproject.toml",
+]

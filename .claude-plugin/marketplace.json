@@ -1,0 +1,17 @@
+{
+  "name": "voicestudio-skills",
+  "owner": { "name": "Voice Studio", "email": "hello@sidharth.co" },
+  "metadata": {
+    "description": "Voice Studio agent skills - AI text-to-speech, voice cloning, voice design, and transcription.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "voicestudio",
+      "description": "Voice Studio MCP server + CLI skills for AI-driven text-to-speech, voice cloning, voice design, and transcription.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/voicestudio-mcp", "./skills/voicestudio-cli"]
+    }
+  ]
+}

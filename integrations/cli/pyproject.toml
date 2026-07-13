@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voicestudio-cli"
+version = "0.1.0"
+description = "Command-line interface for Voice Studio - text-to-speech, voice cloning, voice design, and transcription from your shell."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Voice Studio" }]
+keywords = ["cli", "voice-studio", "tts", "voice-cloning", "speech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://aiaudiogen.com"
+Repository = "https://github.com/voicestudiohq/voicestudio"
+Issues = "https://github.com/voicestudiohq/voicestudio/issues"
+
+[project.scripts]
+voicestudio = "voicestudio_cli:main"
+
+# ---------------------------------------------------------------------------
+# Packaging note:
+#
+# `core/` lives ONE LEVEL UP from this pyproject (at integrations/core/),
+# shared with the sibling MCP-server package. We pull it into the wheel via
+# Hatch's `force-include` so that, once installed, both `import voicestudio_cli`
+# and `import core` resolve. For editable installs (pip install -e .) we fall
+# back to a sys.path shim inside voicestudio_cli/__init__.py so the parent
+# `integrations/` directory is added to sys.path at import time. That shim is
+# a no-op once the wheel-installed top-level `core` is on sys.path.
+# ---------------------------------------------------------------------------
+[tool.hatch.build.targets.wheel]
+packages = ["voicestudio_cli"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"../core" = "core"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/voicestudio_cli",
+    "/README.md",
+    "/pyproject.toml",
+]
