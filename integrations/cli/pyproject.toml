@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "voicestudio-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Command-line interface for Voice Studio - text-to-speech, voice cloning, voice design, and transcription from your shell."
 readme = "README.md"
 requires-python = ">=3.11"
