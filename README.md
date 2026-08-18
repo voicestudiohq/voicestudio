@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/voicestudiohq-voicestudio-badge.png)](https://mseep.ai/app/voicestudiohq-voicestudio)
+
 # Voice Studio - Agent Skills, MCP server & CLI
 
 Open integrations for [Voice Studio](https://aiaudiogen.com) - AI text-to-speech, voice cloning, voice design, and transcription that run locally on your Mac. This repo holds three ways to drive Voice Studio from your tools, plus the shared source they're built on:
